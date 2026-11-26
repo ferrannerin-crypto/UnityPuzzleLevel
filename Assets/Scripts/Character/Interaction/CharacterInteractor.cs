@@ -23,6 +23,8 @@ namespace Gameplay.Interactions{
 
             if (!_interactionEnabled)
             {
+                return;
+            }
                 
             if(closestInteractable != null)
             {
@@ -31,7 +33,7 @@ namespace Gameplay.Interactions{
             }
 
             OnInteraction?.Invoke(closestInteractable);
-            }
+            
         }
 
         public void SetInteractionEnabled(bool enabled)
