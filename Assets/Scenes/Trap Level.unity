@@ -157,11 +157,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88ba964ba8753c9429d75f196be02d32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  ToActivate:
+    m_PersistentCalls:
+      m_Calls: []
+  ObjectsToActivate: []
+  isCursed: 0
 --- !u!4 &34728327 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7564854925368705796, guid: 794a7c6adf8040b4da5472da2caf9299, type: 3}
   m_PrefabInstance: {fileID: 1047197810}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &34728328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34728320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1234236b10ddd9d41b52be2f0c135e48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &88243629
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4571,6 +4588,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8696714375754987627, guid: 794a7c6adf8040b4da5472da2caf9299, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -6538903991835684241, guid: 8e4ffb8909c218a4587074996c358f85, type: 3}
+    - target: {fileID: 9168564255237733622, guid: 794a7c6adf8040b4da5472da2caf9299, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 216571cb1bab5704f95048cc8e3b4eb1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -4581,6 +4606,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7183263215252871614, guid: 794a7c6adf8040b4da5472da2caf9299, type: 3}
       insertIndex: -1
       addedObject: {fileID: 34728322}
+    - targetCorrespondingSourceObject: {fileID: 7183263215252871614, guid: 794a7c6adf8040b4da5472da2caf9299, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 34728328}
     - targetCorrespondingSourceObject: {fileID: 7183263215252871614, guid: 794a7c6adf8040b4da5472da2caf9299, type: 3}
       insertIndex: -1
       addedObject: {fileID: 34728321}
