@@ -1,28 +1,67 @@
 using Gameplay.Interactions;
 using UnityEngine;
+using UnityEngine.Events;
 
-
+// Tomba del buscamines: la faig ActivatorBase com la palanca perquè la seva vista la pugui escoltar
 public class GravestoneController : ActivatorBase
 {
-    // Marco en el Inspector si esta tumba está maldita
-    public bool isCursed = false;
+    // Ho decideix GravestonesLogic en començar la partida, per això no ho ensenyo a l'Inspector
+    [HideInInspector] public bool isCursed = false;
+
+    // Quantes maleïdes té al voltant, també ho calcula GravestonesLogic
+    [HideInInspector] public int cursedNeighbours = 0;
+
+    // Aviso la lògica que el jugador em vol obrir; és ella qui decideix què passa
+    public UnityAction<GravestoneController> OnOpenRequested;
+
+    // Faig servir _isActivated d'ActivatorBase per saber si estic oberta
+    public bool IsOpen => _isActivated;
 
     private Interactable _interactable;
 
     void Awake()
     {
-        // La hago interactuable 
+        // Em subscric a la interacció igual que a la palanca i al cofre
         _interactable = GetComponent<Interactable>();
-        _interactable.OnInteract += Open;
+        _interactable.OnInteract += RequestOpen;
     }
 
-    // Se ejecuta cuando el jugador interactúa con la tumba
-    private void Open(CharacterInteractor interactor)
+    // No m'obro jo sola: la primera vegada la lògica encara ha de repartir les maleïdes
+    private void RequestOpen(CharacterInteractor interactor)
     {
-        // Una tumba solo se abre una vez, así que le quito la interacción
+        OnOpenRequested?.Invoke(this);
+    }
+
+    // La lògica m'obre quan ja sap si sóc maleïda i quantes en tinc al voltant
+    public void Open()
+    {
+        if (_isActivated)
+        {
+            return;
+        }
+
+        // Una tomba només s'obre una vegada, així que li trec la interacció
         _interactable.InteractionEnabled = false;
 
-        // Aviso a quien me escuche (la lógica del puzle) de que me han abierto
+        // Aviso la meva vista (i qui m'escolti) que m'han obert
         ActivateObjects(true);
+    }
+
+    // La lògica em tanca quan el jugador falla i el tauler torna a començar
+    public void Close()
+    {
+        // Oblido què era, a la següent partida es torna a decidir
+        isCursed = false;
+        cursedNeighbours = 0;
+        _interactable.InteractionEnabled = true;
+
+        // Si no estava oberta no hi ha res a desfer a la vista
+        if (!_isActivated)
+        {
+            return;
+        }
+
+        // Aviso la meva vista que m'han tancat perquè torni a com estava
+        ActivateObjects(false);
     }
 }
