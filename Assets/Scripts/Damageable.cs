@@ -21,6 +21,9 @@ namespace  Gameplay.Systems
         public UnityAction OnDeath;
         public UnityAction<float> OnDamageTaken;
 
+        // Avís quan em curen, perquè la barra de vida s'actualitzi
+        public UnityAction<float> OnHealed;
+
         void Start()
         {
             _currentHitpoints = _maxHitpoints;
@@ -40,6 +43,19 @@ namespace  Gameplay.Systems
             OnDamageTaken?.Invoke(damage);
 
             _currentHitpoints = Mathf.Clamp(_currentHitpoints, 0, _maxHitpoints); //If the Damageable heals, limit the values between 0 and maxHitpoints.
+        }
+
+        // Sumo vida sense passar del màxim i aviso que m'han curat
+        public void Heal(float amount)
+        {
+            // Si ja estic mort no em puc curar
+            if (_isDead) return;
+
+            // Sumo la vida i la limito entre 0 i el màxim
+            _currentHitpoints = Mathf.Clamp(_currentHitpoints + amount, 0, _maxHitpoints);
+
+            // Aviso qui m'escolti (la barra de vida) que m'han curat
+            OnHealed?.Invoke(amount);
         }
 
         private void Die()

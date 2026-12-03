@@ -10,6 +10,11 @@ namespace Gameplay.Character{
         private CharacterHabilities _characterHabilities;
 
         private CharacterInteractor _interactor;
+
+        private Vector2 _lastInput;
+
+        private float _sameInputTime;
+        
         void Awake()
         {
             _characterMovement = GetComponent<CharacterMovement>();
@@ -34,8 +39,21 @@ namespace Gameplay.Character{
 
             Vector3 lookVector = new Vector3(inputMovementVector.x, 0, inputMovementVector.y);
             
-            if(lookVector.magnitude > 0.1f)
+            // Compto quant temps porto amb el mateix input
+            if (inputMovementVector == _lastInput)
+            {
+                _sameInputTime += Time.deltaTime;
+            }
+            else
+            {
+                _lastInput = inputMovementVector;
+                _sameInputTime = 0f;
+            }
+
+            if (lookVector.magnitude > 0.1f && _sameInputTime > 0.05f)
+            {
                 _characterMovement.LookAt(lookVector + transform.position);
+            }
 
             if (InputSystem.actions["Jump"].WasPressedThisFrame())
             {

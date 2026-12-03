@@ -16,6 +16,10 @@ public class HPBarController : MonoBehaviour
     void Start()
     {
         beenDamaged.OnDamageTaken += HealthUpdate;
+
+        // La barra també s'actualitza quan em curen
+        beenDamaged.OnHealed += HealthUpdate;
+
         healthIndicator.text = beenDamaged.MaxHitpoints.ToString();
         
     }
