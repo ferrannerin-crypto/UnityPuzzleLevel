@@ -87,6 +87,8 @@ public class AIBrain : MonoBehaviour
             
                 //Not even move
                 _characterMovement.Move(Vector3.zero);
+                _characterMovement.LookAt(target.position);
+                
                 
                 if(distanceInitialToTarget < chaseRange )
                 {
@@ -208,28 +210,29 @@ public class AIBrain : MonoBehaviour
             _characterMovement.Move(Vector2.zero);
             return;
         }
-                Vector3 directionToNextCorner = path.corners[1] - path.corners[0];
-                Vector2 simulatedInput = new Vector2(directionToNextCorner.x, directionToNextCorner.z).normalized;
-                Vector3 lookVector = new Vector3(simulatedInput.x, 0, simulatedInput.y);
 
-                //Sumatorio de las distancias de los corners 
-                float totalPathDistance = 0f;
+        Vector3 directionToNextCorner = path.corners[1] - path.corners[0];
+        Vector2 simulatedInput = new Vector2(directionToNextCorner.x, directionToNextCorner.z).normalized;
+        Vector3 lookVector = new Vector3(simulatedInput.x, 0, simulatedInput.y);
 
-                for(int i = 0; i < path.corners.Length - 1; i++)
-                {
-                    Debug.DrawRay(path.corners[i], path.corners[i + 1], Color.green);
-                    totalPathDistance += Vector3.Distance(path.corners[i], path.corners[i + 1]);
-                } 
-                if(totalPathDistance > stoppingDistance)
-                {
+        //Sumatorio de las distancias de los corners 
+        float totalPathDistance = 0f;
+
+        for(int i = 0; i < path.corners.Length - 1; i++)
+        {
+            Debug.DrawRay(path.corners[i], path.corners[i + 1], Color.green);
+            totalPathDistance += Vector3.Distance(path.corners[i], path.corners[i + 1]);
+        } 
+        if(totalPathDistance > stoppingDistance)
+        {
 //                    Debug.Log("Reached Stopping Distance");
-                    _characterMovement.Move(simulatedInput);
-                    _characterMovement.LookAt(lookVector + transform.position);
-                }
-                else
-                {
-                    _characterMovement.Move(Vector2.zero);
-                }
+            _characterMovement.Move(simulatedInput);
+            _characterMovement.LookAt(lookVector + transform.position);
+        }
+        else
+        {
+            _characterMovement.Move(Vector2.zero);
+        }
     }
     private void CalculatePath(Vector3 targetPosition)
     {

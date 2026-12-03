@@ -43,6 +43,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7751671749443355148}
   - component: {fileID: 5294159089311198810}
+  - component: {fileID: 5564986995572929272}
   m_Layer: 0
   m_Name: FenceCollision
   m_TagString: Untagged
@@ -84,9 +85,29 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4308623969328866479, guid: c912330fcf79e9c47bd38b89e37c70df, type: 3}
+--- !u!114 &5564986995572929272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5821321909651488464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1001 &679330475102656645
 PrefabInstance:
   m_ObjectHideFlags: 0
