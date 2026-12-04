@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class MedkitInteraction : MonoBehaviour
 {
-    // Vida que recupera el jugador en fer servir la farmaciola
+    // Vida que recupera el jugador en fer servir el botiquín
     public float healAmount = 50f;
 
     private Interactable _interactable;
@@ -41,7 +41,7 @@ public class MedkitInteraction : MonoBehaviour
         // Curo el jugador; el Damageable avisa la barra de vida perquè s'actualitzi
         damageable.Heal(healAmount);
 
-        // Trec la interacció perquè només es pugui fer servir una vegada i s'amagui el prompt
+        // Trec la interacció perquè només es pugui fer servir una vegada
         _interactable.InteractionEnabled = false;
 
         // Animació d'obrir
