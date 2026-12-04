@@ -8443,7 +8443,7 @@ PrefabInstance:
     - target: {fileID: 9009784527665806457, guid: f74a843d31a989044a24ff78057f8c7f, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+      objectReference: {fileID: -7794797575648628890, guid: a7eded0e607290648b57a50c0778ea11, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8963,7 +8963,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7547347426827936796, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.95
+      value: -11.67
       objectReference: {fileID: 0}
     - target: {fileID: 7547347426827936796, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8996,7 +8996,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1898377477949474490, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1826323805}
   m_SourcePrefab: {fileID: 100100000, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
 --- !u!1 &715050076
 GameObject:
@@ -9389,6 +9392,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall with door
       objectReference: {fileID: 0}
+    - target: {fileID: 6196805109244481038, guid: 81a640c35d856b24bae5c0e756994764, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6373734198143928157, guid: 81a640c35d856b24bae5c0e756994764, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.5
@@ -9427,6 +9434,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6373734198143928157, guid: 81a640c35d856b24bae5c0e756994764, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7707626014228431849, guid: 81a640c35d856b24bae5c0e756994764, type: 3}
+      propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -9569,7 +9580,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6122748803417637063, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
   m_PrefabInstance: {fileID: 706829478}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1826323791}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3d9d59a94bce7d4419d56dbc287ab77e, type: 3}
@@ -9580,7 +9591,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5952397226309433072, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
   m_PrefabInstance: {fileID: 706829478}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1826323791}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02095044e52446d43ad9273db93cab9b, type: 3}
@@ -14437,6 +14448,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88ba964ba8753c9429d75f196be02d32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GravestoneController
+--- !u!1 &1826323791 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1898377477949474490, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
+  m_PrefabInstance: {fileID: 706829478}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1826323805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826323791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb77a5d579af35f4f927b78a2e03c3e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  respawnDelay: 3
 --- !u!1 &1850648723 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5998757145503374823, guid: 81a640c35d856b24bae5c0e756994764, type: 3}
