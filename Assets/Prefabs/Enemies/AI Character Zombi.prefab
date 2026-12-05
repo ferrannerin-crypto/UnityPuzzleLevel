@@ -222,8 +222,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37aebb05a62e87e43b76deeedc8ea6da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIBrain
-  chaseRange: 3
+  chaseRange: 4
   target: {fileID: 0}
+  patrolPoints: []
 --- !u!114 &8081358694606115058
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -58,6 +58,12 @@ public class AIBrain : MonoBehaviour
     private NavMeshPath path;
 
     public Transform target;
+
+     // Punts de la ruta de patrulla. Si la deixo buida, l'enemic es queda quiet a Idle 
+    public Transform[] patrolPoints;
+
+    
+    private int _currentPatrolPoint = 0;
     
 
     void Start()
@@ -82,7 +88,7 @@ public class AIBrain : MonoBehaviour
 
         switch (_currentState)
         {
-            case AIState.Idle:
+             case AIState.Idle:
                 // Implement idle behavior
             
                 //Not even move
@@ -94,11 +100,36 @@ public class AIBrain : MonoBehaviour
                 {
                     ChangeState(AIState.Chase);
                 }
+                // Si tinc ruta i no veig el jugador, començo a patrullar
+                else if(patrolPoints.Length > 0)
+                {
+                    ChangeState(AIState.Patrol);
+                }
                 break;
 
             case AIState.Patrol:
-                // Buscar posicion aleatoria y después 
-                
+                // Camino cap al punt de la ruta que toca
+                MoveTo(patrolPoints[_currentPatrolPoint].position, 0.2f);
+
+                // Miro la distància al punt sense comptar l'altura, per si el punt no està just a terra
+                Vector3 toPatrolPoint = patrolPoints[_currentPatrolPoint].position - transform.position;
+                toPatrolPoint.y = 0f;
+
+                // Quan hi arribo, passo al següent; després de l'últim torno al primer
+                if(toPatrolPoint.magnitude < 0.3f)
+                {
+                    _currentPatrolPoint++;
+                    if(_currentPatrolPoint >= patrolPoints.Length)
+                    {
+                        _currentPatrolPoint = 0;
+                    }
+                }
+
+                // Igual que a Idle: si el jugador entra a la meva zona, el persegueixo
+                if(distanceInitialToTarget < chaseRange )
+                {
+                    ChangeState(AIState.Chase);
+                }
                 break;
 
             case AIState.ReturnHome:
@@ -154,6 +185,19 @@ public class AIBrain : MonoBehaviour
         else
         {
             Gizmos.DrawWireSphere(transform.position, chaseRange);
+        }
+
+                // Dibuixo la ruta de patrulla en groc per veure-la a l'escena
+        Gizmos.color = Color.yellow;
+        for(int i = 0; i < patrolPoints.Length; i++)
+        {
+            // Uneixo cada punt amb el següent, i l'últim amb el primer
+            Transform from = patrolPoints[i];
+            Transform to = patrolPoints[(i + 1) % patrolPoints.Length];
+            if(from != null && to != null)
+            {
+                Gizmos.DrawLine(from.position, to.position);
+            }
         }
         
     }
