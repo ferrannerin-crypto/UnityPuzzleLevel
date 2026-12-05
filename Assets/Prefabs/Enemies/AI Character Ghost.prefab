@@ -233,6 +233,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8529063735661227686, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
+      propertyPath: damage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8529063735661227686, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
       propertyPath: _basicAttackCollider
       value: 
       objectReference: {fileID: 3721491699256713439}
@@ -251,6 +255,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1898377477949474490, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4209510385769356327}
+    - targetCorrespondingSourceObject: {fileID: 1898377477949474490, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1498615782521441333}
   m_SourcePrefab: {fileID: 100100000, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
 --- !u!1 &4178758797572104483 stripped
 GameObject:
@@ -269,8 +276,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37aebb05a62e87e43b76deeedc8ea6da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIBrain
-  chaseRange: 3
+  chaseRange: 5
   target: {fileID: 0}
+--- !u!114 &1498615782521441333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4178758797572104483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a662fc392995045809f56a66d67d4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  blinkTime: 1.5
+  transparentAlpha: 0.3
+  _ghostRenderers:
+  - {fileID: 3861505091915076079}
+  - {fileID: 218478683387613287}
+  - {fileID: 3408541441563072591}
 --- !u!4 &5411104372024968069 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7547347426827936796, guid: 56f574ebc09ceae4ab4d889cee497fd8, type: 3}
@@ -324,6 +349,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3692600423840342213, guid: 84cd98a3f4a0d944087a1186bd228294, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bf445c190ebd27040a7b2bbe89e99a60, type: 2}
+    - target: {fileID: -3018960449897015653, guid: 84cd98a3f4a0d944087a1186bd228294, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bf445c190ebd27040a7b2bbe89e99a60, type: 2}
+    - target: {fileID: -2268516585682839789, guid: 84cd98a3f4a0d944087a1186bd228294, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bf445c190ebd27040a7b2bbe89e99a60, type: 2}
     - target: {fileID: 919132149155446097, guid: 84cd98a3f4a0d944087a1186bd228294, type: 3}
       propertyPath: m_Name
       value: character-ghost
@@ -345,6 +382,21 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4578562107104602283}
   m_SourcePrefab: {fileID: 100100000, guid: 84cd98a3f4a0d944087a1186bd228294, type: 3}
+--- !u!23 &218478683387613287 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2268516585682839789, guid: 84cd98a3f4a0d944087a1186bd228294, type: 3}
+  m_PrefabInstance: {fileID: 7173298639263663988}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &3408541441563072591 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -3692600423840342213, guid: 84cd98a3f4a0d944087a1186bd228294, type: 3}
+  m_PrefabInstance: {fileID: 7173298639263663988}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &3861505091915076079 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -3018960449897015653, guid: 84cd98a3f4a0d944087a1186bd228294, type: 3}
+  m_PrefabInstance: {fileID: 7173298639263663988}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7207470682838917279 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 84cd98a3f4a0d944087a1186bd228294, type: 3}

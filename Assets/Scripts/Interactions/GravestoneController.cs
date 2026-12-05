@@ -47,6 +47,12 @@ public class GravestoneController : ActivatorBase
         ActivateObjects(true);
     }
 
+    // La lògica em bloqueja mentre hi ha fantasmes vius; quan em tanqui amb Close() ja torno a ser interactuable
+    public void Lock()
+    {
+        _interactable.InteractionEnabled = false;
+    }
+
     // La lògica em tanca quan el jugador falla i el tauler torna a començar
     public void Close()
     {

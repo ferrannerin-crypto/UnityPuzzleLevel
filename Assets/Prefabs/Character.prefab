@@ -5194,7 +5194,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHabilities
   _basicAttackCollider: {fileID: 564774710512777300}
-  damage: 30
+  damage: 40
 --- !u!114 &5952397226309433072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5270,7 +5270,7 @@ GameObject:
   - component: {fileID: 1605953418473166118}
   - component: {fileID: 564774710512777300}
   m_Layer: 0
-  m_Name: Attack Hitbox
+  m_Name: Attack Hitbox Character
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
