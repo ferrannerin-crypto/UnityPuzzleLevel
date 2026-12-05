@@ -19,7 +19,7 @@ public class CoinCounter : MonoBehaviour
     }
     void Start()
     {
-        inventory.OnInventoryUpdated = UpdateCounter;
+        inventory.OnInventoryUpdated += UpdateCounter;
         UpdateCounter();
         
     }
